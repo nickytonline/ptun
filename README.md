@@ -58,9 +58,6 @@ go install github.com/nickytonline/ptun/cmd/ptun@latest
 Debian/Ubuntu, Fedora/RHEL and Alpine packages (`.deb`, `.rpm`, `.apk`) and Windows zips are on the
 [releases page](https://github.com/nickytonline/ptun/releases). `ptun --version` prints the installed version.
 
-While the repo is private, only `go install` works, and Go has to fetch it with your Git credentials instead of the
-public module proxy: `go env -w GOPRIVATE=github.com/nickytonline/ptun` once (and Git access to the repo).
-
 `ptun` needs a tunnel broker behind your Pomerium. To run one, see [docs/install.md](docs/install.md).
 
 Config lives in `os.UserConfigDir()/ptun` (`~/Library/Application Support/ptun` on macOS, `~/.config/ptun` on Linux):
