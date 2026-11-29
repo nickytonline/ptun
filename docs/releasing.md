@@ -22,11 +22,10 @@ Tags with a suffix (`v0.2.0-rc.1`) are prereleases: the GitHub Release is marked
 
 ## One-time setup
 
-1. **Make the repo public.** Homebrew, npm, the install script and mise download the public release archives.
-2. **Create the tap repo** `nickytonline/homebrew-tap` (public, can be empty).
-3. **`HOMEBREW_TAP_TOKEN` secret:** a fine-grained token with **Contents: read and write** on `homebrew-tap` only.
+1. **Create the tap repo** `nickytonline/homebrew-tap` (public, can be empty).
+2. **`HOMEBREW_TAP_TOKEN` secret:** a fine-grained token with **Contents: read and write** on `homebrew-tap` only.
    The workflow's `GITHUB_TOKEN` can't push to another repo.
-4. **npm:** packages publish with [trusted publishing](https://docs.npmjs.com/trusted-publishers): npm trusts the
+3. **npm:** packages publish with [trusted publishing](https://docs.npmjs.com/trusted-publishers): npm trusts the
    `npm` job's GitHub OIDC identity, so there's no long-lived token, and each package gets a provenance attestation.
    A trusted publisher can only be added to a package that already exists, so the first release needs a token once:
    1. Add an `NPM_TOKEN` secret: a granular access token with read and write access to `ptun` and the
@@ -41,7 +40,7 @@ Tags with a suffix (`v0.2.0-rc.1`) are prereleases: the GitHub Release is marked
    4. Delete the `NPM_TOKEN` secret and revoke the token.
 
    If the release workflow file is renamed, update the trusted publisher on every package.
-5. **GHCR:** nothing to set up. The workflow pushes with `GITHUB_TOKEN`. After the first release, open the package
+4. **GHCR:** nothing to set up. The workflow pushes with `GITHUB_TOKEN`. After the first release, open the package
    settings for `tunnel-broker`, make it public, and check that it's linked to this repo.
 
 ## Try it locally
